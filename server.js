@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const { publicRoutes, redirects } = require("./site-pages.js");
 
 const root = __dirname;
 const port = Number(process.env.PORT) || 4173;
@@ -21,35 +22,8 @@ const mimeTypes = {
   ".txt": "text/plain; charset=utf-8"
 };
 
-const publicRoutes = {
-  "/": "/index.html",
-  "/company": "/trading.html",
-  "/technology": "/technology.html",
-  "/research": "/research.html",
-  "/leadership": "/people.html",
-  "/contact": "/contact.html",
-  "/privacy-policy": "/privacy-policy.html",
-  "/terms-of-use": "/terms-of-use.html",
-  "/cookie-policy": "/cookie-policy.html",
-  "/legal-compliance": "/legal-compliance.html"
-};
-
-const htmlRedirects = {
-  "/index.html": "/",
-  "/trading": "/company",
-  "/trading.html": "/company",
-  "/technology.html": "/technology",
-  "/research.html": "/research",
-  "/people": "/leadership",
-  "/people.html": "/leadership",
-  "/careers": "/leadership",
-  "/careers.html": "/leadership",
-  "/contact.html": "/contact",
-  "/privacy-policy.html": "/privacy-policy",
-  "/terms-of-use.html": "/terms-of-use",
-  "/cookie-policy.html": "/cookie-policy",
-  "/legal-compliance.html": "/legal-compliance"
-};
+const publicFiles = new Set(["/styles.css", "/content.js", "/geo-content.js", "/main.js", "/robots.txt", "/sitemap.xml"]);
+const publicAssetExtensions = new Set([".png", ".webp", ".jpg", ".jpeg", ".svg", ".ico", ".woff", ".woff2"]);
 
 const redirect = (response, location) => {
   response.writeHead(301, {
@@ -68,6 +42,11 @@ const parseRequestPath = (urlPath) => {
 };
 
 const resolveFile = (pathname) => {
+  // Only serve the corporate site's public files, never workspace source or private data.
+  const isAsset = pathname.startsWith("/assets/") &&
+    pathname.split("/").every((part) => !part.startsWith(".")) &&
+    publicAssetExtensions.has(path.extname(pathname).toLowerCase());
+  if (!publicRoutes[pathname] && !publicFiles.has(pathname) && !isAsset) return null;
   const routeFile = publicRoutes[pathname] || pathname;
   const resolved = path.normalize(path.join(root, routeFile));
 
@@ -78,35 +57,49 @@ const resolveFile = (pathname) => {
   return resolved;
 };
 
-const server = http.createServer((request, response) => {
+const createServer = () => http.createServer((request, response) => {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("X-Frame-Options", "DENY");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
-  const { pathname, search } = parseRequestPath(request.url || "/");
+  const fail = (status, message) => {
+    response.writeHead(status, { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" });
+    response.end(request.method === "HEAD" ? undefined : message);
+  };
+  if (!["GET", "HEAD"].includes(request.method)) {
+    response.setHeader("Allow", "GET, HEAD");
+    fail(405, "Method not allowed");
+    return;
+  }
+  let pathname, search;
+  try {
+    ({ pathname, search } = parseRequestPath(request.url || "/"));
+    if (pathname.startsWith("//") || /[\\\x00-\x1f\x7f]/.test(pathname)) throw new Error("Invalid path");
+  } catch {
+    fail(400, "Bad request");
+    return;
+  }
 
   if (pathname.length > 1 && pathname.endsWith("/")) {
     redirect(response, `${pathname.slice(0, -1)}${search}`);
     return;
   }
 
-  if (htmlRedirects[pathname]) {
-    redirect(response, `${htmlRedirects[pathname]}${search}`);
+  if (redirects[pathname]) {
+    redirect(response, `${redirects[pathname]}${search}`);
     return;
   }
 
   const requestedFile = resolveFile(pathname);
 
   if (!requestedFile) {
-    response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end("Forbidden");
+    fail(404, "Not found");
     return;
   }
 
   fs.readFile(requestedFile, (error, data) => {
     if (error) {
-      response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
-      response.end(fs.readFileSync(path.join(root, "index.html")));
+      fail(404, "Not found");
       return;
     }
 
@@ -115,10 +108,14 @@ const server = http.createServer((request, response) => {
       "Content-Type": mimeTypes[extension] || "application/octet-stream",
       "Cache-Control": "no-cache, max-age=0"
     });
-    response.end(data);
+    response.end(request.method === "HEAD" ? undefined : data);
   });
 });
 
-server.listen(port, host, () => {
-  console.log(`Jump Qutaris website running on http://${host}:${port}`);
-});
+if (require.main === module) {
+  createServer().listen(port, host, () => {
+    console.log(`Jump Qutaris website running on http://${host}:${port}`);
+  });
+}
+
+module.exports = { createServer };

@@ -1,12 +1,12 @@
-window.SITE_CONTENT = {
+const SITE_CONTENT = {
   brand: {
     name: "Jump Qutaris",
     first: "Jump",
     second: "Qutaris",
-    description: "Qutara moves market work from manual analysis to AI-assisted intelligence and autonomous trading workflows."
+    description: "Jump Qutaris develops Qutara, AI-assisted software for financial research and market analysis."
   },
   site: {
-    url: "https://jumpqutaris.com",
+    url: "https://jumpqutaris.com.co",
     locale: "en_US"
   },
   routes: {
@@ -42,30 +42,30 @@ window.SITE_CONTENT = {
     contactNetwork: "assets/qutara-contact-network.webp"
   },
   home: {
-    title: "Jump Qutaris | AI Financial Intelligence",
-    meta: "Jump Qutaris develops Qutara, an AI-powered financial platform for market research, risk intelligence, quantitative analysis, and autonomous trading workflows.",
+    title: "Jump Qutaris | Qutara and AI-Assisted Financial Research",
+    meta: "Jump Qutaris develops Qutara for AI-assisted financial research. Read the product overview, research guides, official contacts, and company disclosures.",
     hero: {
-      label: "Qutara AI trading system.",
-      headline: "From Analysis to Autonomous Trading.",
-      body: "Jump Qutaris develops Qutara, an AI financial platform that evolves market work from human-led analysis to AI-assisted research and risk-aware autonomous trading workflows.",
+      label: "Qutara by Jump Qutaris",
+      headline: "Qutara. AI-Assisted Financial Research.",
+      body: "Jump Qutaris develops Qutara, AI-assisted software for financial research and market analysis. Our work explores the path from human-led analysis to AI research agents and, over time, risk-aware automation.",
       image: "homeHero",
       imageStyle: "illustration",
       imageAlt: "Qutara AI financial intelligence core with signal and risk-control modules",
       actions: [
-        { label: "Explore Technology", href: "/technology", style: "primary" },
+        { label: "Explore Qutara", href: "/product", style: "primary" },
         { label: "Company Overview", href: "/company", style: "secondary" }
       ],
       metrics: [
         { label: "Product", value: "Qutara" },
         { label: "Path", value: "Human + AI" },
-        { label: "Goal", value: "Autonomous" },
+        { label: "Focus", value: "Research" },
         { label: "Control", value: "Risk Aware" }
       ]
     },
     approach: {
       label: "Why Jump Qutaris",
       title: "The next step after human analysis.",
-      body: "Markets generate more information than people can process manually. Qutara is designed to collect signals, analyze context, and support automated trading workflows.",
+      body: "Our research direction connects information gathering, analysis, and workflow automation. These stages describe the product direction, not a list of generally available features. See the product overview for status and limitations.",
       items: [
         {
           icon: "history",
@@ -91,8 +91,8 @@ window.SITE_CONTENT = {
     },
     markets: {
       label: "Product Direction",
-      title: "Collect. Analyze. Execute.",
-      body: "Qutara follows a clear path: AI-assisted data collection, AI market analysis, signal generation, and autonomous trading workflow automation.",
+      title: "Collect. Analyze. Evaluate.",
+      body: "Qutara's development direction starts with AI-assisted research. Signals, agents, risk controls, and autonomous trading are separate research topics; a roadmap is not evidence of a live capability or investment performance.",
       items: [
         { icon: "database", title: "Data Collection", text: "Gather market data, news, filings, macro signals, and cross-asset information." },
         { icon: "brain", title: "AI Analysis", text: "Use models to interpret data, detect structure, and generate research context." },
@@ -133,14 +133,14 @@ window.SITE_CONTENT = {
   pages: {
     trading: {
       title: "Company | Jump Qutaris",
-      meta: "Learn how Jump Qutaris builds Qutara to move financial analysis from human-led research to AI-assisted intelligence and autonomous quantitative trading.",
+      meta: "About Jump Qutaris, the developer of Qutara: company identity, AI-assisted financial research, product direction, and official information.",
       hero: {
         label: "Company",
-        headline: "From Human Research to AI Trading.",
-        body: "Jump Qutaris was founded to develop Qutara — an AI-powered intelligent financial platform designed to transform the financial industry from traditional human-driven analysis to a new era of efficient, precise, and autonomous AI-powered quantitative trading.",
+        headline: "Jump Qutaris. Research-Led Financial AI.",
+        body: "Jump Qutaris develops Qutara, AI-assisted software for financial research and market analysis. Our work focuses on organizing market information, examining quantitative methods, and exploring the progression from human analysis to AI agents and risk-aware automation.",
         actions: [
           { label: "Why We Exist", href: "#mission", style: "primary" },
-          { label: "Technology Platform", href: "/technology", style: "secondary" }
+          { label: "Qutara Overview", href: "/product", style: "secondary" }
         ],
         image: "companyEvolution",
         imageStyle: "illustration",
@@ -162,28 +162,28 @@ window.SITE_CONTENT = {
         {
           type: "market-grid",
           id: "timeline",
-          label: "Company Timeline",
-          title: "From market technology to autonomous AI workflows.",
-          body: "Our direction follows the same larger AI shift: from simple tools, to intelligent assistants, to agents that can complete complex workflows.",
+          label: "Research Direction",
+          title: "From human analysis to AI workflows.",
+          body: "These stages explain our research direction. They are not dated company milestones or a record of completed product releases.",
           items: [
             {
-              title: "1999 - Market Technology Roots",
-              detail: "The modern market era began with electronic execution, global venue connectivity, and automated systems.",
-              points: ["Electronic market infrastructure", "Global venue connectivity", "Technology-led market competition"]
+              title: "Human-Led Analysis",
+              detail: "Start with clear questions, original market information, and human judgment.",
+              points: ["Source selection", "Market context", "Explicit assumptions"]
             },
             {
-              title: "2020 - AI Research Initiative",
-              detail: "AI began moving financial work beyond manual analysis toward machine-assisted research and monitoring.",
-              points: ["Machine learning research", "Large-scale market data", "AI-assisted analysis"]
+              title: "AI-Assisted Research",
+              detail: "Explore how AI can help organize documents and compare information while keeping sources available for review.",
+              points: ["Document analysis", "Source checks", "Human review"]
             },
             {
-              title: "2023 - Agentic Finance Research",
-              detail: "Research expanded from model outputs to AI agents that can collect data, update analysis, and coordinate workflows.",
+              title: "Research Agents",
+              detail: "Investigate repeatable information-gathering and analysis workflows. Evaluation must address errors and limitations.",
               points: ["Financial language models", "Research agents", "Market reasoning workflows"]
             },
             {
-              title: "2024 - Qutara Platform Direction",
-              detail: "Jump Qutaris focused Qutara on the path from AI-assisted research to risk-aware autonomous trading workflows.",
+              title: "Long-Term Automation",
+              detail: "Study the additional controls needed to connect research, signals, and automation. This direction does not establish general availability or financial results.",
               points: ["AI data collection", "Signal intelligence", "Autonomous trading workflows"]
             }
           ]
@@ -192,20 +192,20 @@ window.SITE_CONTENT = {
           type: "callout",
           label: "Mission and Vision",
           title: "From assistant to agent. From analysis to execution.",
-          body: "Our mission is to make AI useful across the trading lifecycle: collecting data, analyzing markets, generating signals, controlling risk, and supporting automated execution."
+          body: "Our long-term direction is to make AI useful across research and trading workflows. This corporate website publishes product information and educational guides; it does not accept public funds or custody customer assets."
         }
       ]
     },
     technology: {
       title: "Technology | Jump Qutaris",
-      meta: "Explore Qutara technology for AI data collection, market analysis, research agents, risk controls, and automated trading workflow logic.",
+      meta: "Explore Qutara's technology research: data collection, AI-assisted analysis, research agents, and risk-aware automation. Read scope and status in the product guide.",
       hero: {
         label: "Technology",
         headline: "Qutara: AI for the Trading Workflow.",
-        body: "Qutara connects data collection, market analysis, research agents, signal intelligence, risk controls, and automated trading logic.",
+        body: "Qutara's technology direction connects AI-assisted data collection, market analysis, research agents, and risk-aware automation. The architecture below describes research and development goals, not a guarantee that every module is available.",
         actions: [
           { label: "Core Capabilities", href: "#capabilities", style: "primary" },
-          { label: "Research Lab", href: "/research", style: "secondary" }
+          { label: "Product Status", href: "/product#status", style: "secondary" }
         ],
         image: "technologyPlatform",
         imageStyle: "illustration",
@@ -228,7 +228,7 @@ window.SITE_CONTENT = {
           type: "system",
           label: "Qutara Intelligence Loop",
           title: "Data in. Signals out. Risk monitored.",
-          body: "Qutara links market data, AI research, signal generation, risk intelligence, and trading workflow automation into one operating loop.",
+          body: "This conceptual architecture links market data, AI research, signal evaluation, and risk monitoring. It illustrates a design direction, not a live product screen or a verified performance result.",
           image: "technologyLoop",
           imageAlt: "Qutara AI intelligence loop connecting data, risk, signal, and market modules"
         },
@@ -248,7 +248,7 @@ window.SITE_CONTENT = {
           type: "callout",
           label: "Future Technologies",
           title: "The goal is autonomous trading intelligence.",
-          body: "Like AI moving from chat to agents such as Codex, Qutara moves from market answers to financial agents that can run research and trading workflows."
+          body: "Our long-term research explores the progression from AI assistance to agents and risk-aware automation. Availability requires version-specific documentation, testing, access conditions, and applicable legal review."
         }
       ]
     },
@@ -334,15 +334,15 @@ window.SITE_CONTENT = {
       ]
     },
     research: {
-      title: "Research | Jump Qutaris",
-      meta: "Explore Jump Qutaris research in financial AI, AI agents, market signal intelligence, risk controls, and autonomous trading workflows.",
+      title: "Research and Market Education | Jump Qutaris",
+      meta: "Read Jump Qutaris educational guides on evaluating AI market analysis, research versus signals and execution, and source-checking methods.",
       hero: {
         label: "Research",
-        headline: "Research for AI Trading.",
-        body: "Our research studies how AI can collect data, analyze markets, generate signals, control risk, and support automated trading workflows.",
+        headline: "Research and Market Education.",
+        body: "Explore financial AI research topics and practical reading guides. Our published guides explain how to examine sources, distinguish research from execution, and identify the limits of an AI-generated analysis.",
         actions: [
-          { label: "Research Areas", href: "#research-areas", style: "primary" },
-          { label: "Technology Platform", href: "/technology", style: "secondary" }
+          { label: "Read the Guides", href: "#publications", style: "primary" },
+          { label: "Research Checklist", href: "/research/methodology", style: "secondary" }
         ],
         image: "researchLab",
         imageStyle: "illustration",
@@ -354,7 +354,7 @@ window.SITE_CONTENT = {
           id: "research-areas",
           label: "Research Areas",
           title: "From assistant to agent.",
-          body: "Like AI moving from text chat to agents such as Codex, financial AI is moving from answering questions to running research and trading workflows.",
+          body: "These are areas of interest and development, not a claim that we have published validated findings or released every capability described here.",
           items: [
             {
               id: "financial-llms",
@@ -390,7 +390,7 @@ window.SITE_CONTENT = {
           items: [
             { icon: "microscope", title: "Clear Questions", text: "Each capability starts with a specific trading or research workflow problem." },
             { icon: "database", title: "Disciplined Data", text: "Market data, alternative data, macro releases, and news are structured for model use." },
-            { icon: "check-circle-2", title: "Risk-Aware Validation", text: "Signals and workflows are tested through validation, feedback, and market behavior." }
+            { icon: "check-circle-2", title: "Risk-Aware Evaluation", text: "Evaluation should document assumptions, errors, feedback, and changing market conditions. A research goal is not a verified result." }
           ]
         },
         {
@@ -823,8 +823,8 @@ window.SITE_CONTENT = {
           ]
         }
       ]
-    }
-    ,compliance: {
+    },
+    compliance: {
       title: "Legal & Compliance | Jump Qutaris",
       meta: "Official company identity, product scope, verification links, and compliance disclosures for Jump Qutaris Ltd.",
       layout: "policy",
@@ -832,14 +832,14 @@ window.SITE_CONTENT = {
         {
           type: "policy",
           label: "Company Verification",
-          title: "A software company with a clear public record",
-          intro: "This page provides factual company and product information for customers, partners, researchers, and verification services. It is not a government endorsement or a substitute for independent legal or financial advice.",
+          title: "Company identity and verification",
+          intro: "This page distinguishes company-supplied details from official verification sources. It is not an independent assessment, a government endorsement, or a substitute for legal or financial advice.",
           groups: [
             {
               title: "Legal entity",
               body: [
-                "Legal name: Jump Qutaris Ltd.",
-                "Jurisdiction: Colorado, United States. Entity form: Corporation. Colorado entity ID: 20201660973.",
+                "Company-supplied legal name: Jump Qutaris Ltd.",
+                "Company-supplied jurisdiction: Colorado, United States. Entity form: Corporation. Colorado entity ID: 20201660973. These details identify the record to check; they are not independent verification of its current standing.",
                 "The company maintains its corporate records through the Colorado Secretary of State. Use the official state search to verify the current entity record and standing."
               ],
               links: [
@@ -857,7 +857,7 @@ window.SITE_CONTENT = {
               title: "Government databases and terminology",
               body: [
                 "SEC EDGAR is an official database for filings made by entities and individuals. A company should not be described as SEC-registered, SEC-approved, certified, or endorsed without a specific filing and legal basis that supports that exact statement.",
-                "FinCEN's MSB Registrant Search is the official place to check MSB registration information. Jump Qutaris Ltd's supplied MSB Registration Status Information lists MSB registration number 31000341772180. FinCEN states that registration is not a recommendation, certification of legitimacy, or endorsement."
+                "The company-supplied MSB document lists registration number 31000341772180 and the legal name 'Jump Qutari'. The company attributes the spelling difference to a printing error; that explanation and the current official record have not been independently verified here. Use FinCEN's official search to check the matching entity and current information. Registration is not a recommendation, certification of legitimacy, or endorsement."
               ],
               links: [
                 { label: "SEC EDGAR search", href: "https://www.sec.gov/search-filings" },
@@ -867,8 +867,8 @@ window.SITE_CONTENT = {
             {
               title: "Regulatory Filings and Registration",
               body: [
-                "Jump Qutaris Ltd and Qutara operate with reference to applicable international financial regulatory standards. The relevant entity has completed applicable filings with the U.S. Securities and Exchange Commission (SEC) and is registered as a Money Services Business (MSB) with the Financial Crimes Enforcement Network (FinCEN).",
-                "These filings and registrations are intended to support lawful and compliant operations. They do not constitute government approval, endorsement, or a guarantee of any specific investment product, service, or financial return.",
+                "Corporate registration, SEC filings, and FinCEN MSB registration describe different records. A link to an agency homepage is not evidence that an entity holds a particular registration, authorization, or license. This page does not provide a verified SEC filing identifier for Jump Qutaris Ltd.",
+                "Company-supplied documents and database entries must be checked against the relevant official record and its scope. They do not constitute government approval, endorsement, or a guarantee of any specific investment product, service, or financial return.",
                 "Before using any financial technology service, please consider the laws and regulations applicable in your jurisdiction and make an independent decision based on your own circumstances and risk tolerance."
               ]
             },
@@ -896,12 +896,13 @@ window.SITE_CONTENT = {
         ]
       },
       {
-        title: "Intelligence",
+        title: "Resources",
         links: [
-          { label: "AI Research Engine", href: "/technology#capabilities" },
-          { label: "Financial LLMs", href: "/research#financial-llms" },
-          { label: "AI Agents", href: "/research#ai-agents" },
-          { label: "Risk Intelligence", href: "/research#risk-intelligence" }
+          { label: "Qutara Overview", href: "/product" },
+          { label: "FAQ", href: "/faq" },
+          { label: "Research Checklist", href: "/research/methodology" },
+          { label: "Editorial Policy", href: "/editorial-policy" },
+          { label: "Official Channels", href: "/official-channels" }
         ]
       },
       {
@@ -916,3 +917,15 @@ window.SITE_CONTENT = {
     ]
   }
 };
+
+const geoContent = typeof module !== "undefined" && module.exports
+  ? require("./geo-content.js")
+  : window.GEO_CONTENT;
+Object.assign(SITE_CONTENT.routes, geoContent.routes);
+Object.assign(SITE_CONTENT.pages, geoContent.pages);
+SITE_CONTENT.pages.research.sections.splice(0, 0, geoContent.publications);
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = SITE_CONTENT;
+} else {
+  window.SITE_CONTENT = SITE_CONTENT;
+}

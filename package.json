@@ -5,6 +5,8 @@
   "description": "Static multi-page website for Jump Qutaris.",
   "main": "server.js",
   "scripts": {
+    "build": "node scripts/build-static.js",
+    "test": "node --test tests/geo.test.js",
     "start": "node server.js"
   },
   "engines": {

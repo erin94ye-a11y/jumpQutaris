@@ -1,6 +1,6 @@
 # Jump Qutaris Website
 
-This is an original multi-page static website for Jump Qutaris. It is built with plain HTML, CSS, and JavaScript, so it can be hosted directly on GitHub Pages.
+This corporate website for Jump Qutaris uses plain HTML, CSS, JavaScript, and a small Node server on Render. The active domain is `https://jumpqutaris.com.co`.
 
 ## Pages
 
@@ -13,20 +13,27 @@ This is an original multi-page static website for Jump Qutaris. It is built with
 - `/privacy-policy`: privacy policy
 - `/terms-of-use`: terms of use
 - `/cookie-policy`: cookie policy
+- `/legal-compliance`: company-supplied records and verification sources
+- `/product`: Qutara overview and development status
+- `/faq`: company and product questions
+- `/research/methodology`: reading and evaluation checklist
+- `/research/evaluating-ai-market-analysis`: educational guide
+- `/research/research-signals-execution`: educational guide
+- `/editorial-policy`: sources, AI assistance, and corrections
+- `/official-channels`: website and company contact directory
 
-The underlying `.html` files remain in the repository for static hosting compatibility. On Railway, `server.js` redirects public `.html` URLs to the clean URLs above.
+The underlying `.html` files are generated and tracked. `server.js` serves clean URLs and redirects legacy `.html` addresses.
 
 ## Edit Content
 
-Most visible content lives in `content.js`.
+Core content lives in `content.js`; product documentation and educational guides live in `geo-content.js`. After editing content, the renderer, or styles, run `npm run build` and `npm test`. Full HTML, metadata, and the sitemap are generated from the same public content used in the browser.
 
 Update these common fields:
 
 - Brand name and short description: `brand`
 - Header navigation: `nav`
-- Header careers button: `headerCta`
 - Home page sections: `home`
-- Subpage content: `pages.trading`, `pages.technology`, `pages.people`, `pages.careers`, `pages.contact`, `pages.privacy`, `pages.terms`, `pages.cookie`
+- Subpage content: `pages.trading` (Company), `pages.technology`, `pages.people`, `pages.research`, `pages.contact`, and policy pages
 - Footer columns and social links: `footer`
 
 The header logo uses `assets/jump-qutaris-logo.png`, and the black footer uses `assets/jump-qutaris-logo-footer.png`. Logo sizing is controlled in `styles.css`.
@@ -52,7 +59,8 @@ You can still use `python -m http.server 4173` for a quick static preview, but R
 - `sitemap.xml` lists the clean public URLs for Google Search Console.
 - `robots.txt` allows crawlers and points them to the sitemap.
 - Each page includes a unique title, meta description, canonical URL, Open Graph tags, Twitter tags, and basic structured data.
-- After deployment, submit `https://jumpqutaris.com/sitemap.xml` in Google Search Console.
+- After deployment, submit `https://jumpqutaris.com.co/sitemap.xml` for the new domain in Google Search Console. This is a separate owner action, not an indexing guarantee.
+- See `docs/geo-implementation.md` for the implemented GEO scope and remaining evidence checks.
 
 ## Deploy On Railway
 

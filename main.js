@@ -1,7 +1,8 @@
-const content = window.SITE_CONTENT;
-const pageKey = document.body.dataset.page || "home";
-const asset = (key) => content.assets[key] || key;
-const siteUrl = (content.site?.url || "https://jumpqutaris.com").replace(/\/$/, "");
+const isBrowser = typeof window !== "undefined" && typeof document !== "undefined";
+const content = isBrowser ? window.SITE_CONTENT : require("./content.js");
+const pageKey = isBrowser ? document.body.dataset.page || "home" : "home";
+const asset = (key) => `/${(content.assets[key] || key).replace(/^\/+/, "")}`;
+const siteUrl = (content.site?.url || "https://jumpqutaris.com.co").replace(/\/$/, "");
 const routeForPage = (key = pageKey) => content.routes?.[key] || (key === "home" ? "/" : `/${key}`);
 const absoluteUrl = (value = "/") => {
   if (/^https?:\/\//.test(value)) return value;
@@ -59,18 +60,51 @@ const renderWordmark = () => {
   });
 };
 
-const renderHeader = () => {
-  const desktopNav = document.querySelector("[data-nav]");
-  const mobileNav = document.querySelector("[data-mobile-nav]");
-  const navHtml = content.nav
+const renderNavigation = (key) => content.nav
     .map((item) => {
-      const active = item.key === pageKey ? ' aria-current="page"' : "";
+      const active = item.key === key ? ' aria-current="page"' : "";
       return `<a href="${html(item.href)}"${active}>${html(item.label)}</a>`;
     })
     .join("");
 
-  desktopNav.innerHTML = navHtml;
-  mobileNav.innerHTML = navHtml;
+const renderHeader = () => {
+  document.querySelector("[data-nav]").innerHTML = renderNavigation(pageKey);
+  document.querySelector("[data-mobile-nav]").innerHTML = renderNavigation(pageKey);
+};
+
+const getPage = (key) => key === "home" ? content.home : content.pages[key];
+const buildStructuredData = (key) => {
+  const page = getPage(key);
+  const url = absoluteUrl(routeForPage(key));
+  const orgId = `${siteUrl}/#organization`;
+  const siteId = `${siteUrl}/#website`;
+  const data = [
+    {
+      "@context": "https://schema.org", "@type": "Organization", "@id": orgId,
+      name: content.brand.name, url: `${siteUrl}/`, logo: assetUrl("logo"),
+      description: content.brand.description,
+      contactPoint: { "@type": "ContactPoint", contactType: "General inquiries", email: "Qutara@jumpqutaris.com" }
+    },
+    {
+      "@context": "https://schema.org", "@type": "WebSite", "@id": siteId,
+      name: content.brand.name, url: `${siteUrl}/`, publisher: { "@id": orgId }, inLanguage: "en"
+    },
+    {
+      "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`,
+      name: page.title, description: page.meta, url,
+      isPartOf: { "@id": siteId }, inLanguage: "en"
+    }
+  ];
+  if (page.kind === "education") {
+    data.push({
+      "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`,
+      headline: page.heading, description: page.meta,
+      datePublished: page.published, author: { "@id": orgId }, publisher: { "@id": orgId },
+      mainEntityOfPage: { "@id": `${url}#webpage` }, inLanguage: "en",
+      ...(page.image ? { image: assetUrl(page.image) } : {})
+    });
+  }
+  return data;
 };
 
 const renderMeta = () => {
@@ -78,7 +112,7 @@ const renderMeta = () => {
   const title = page?.title || content.brand.name;
   const meta = page?.meta || content.brand.description;
   const canonical = absoluteUrl(routeForPage());
-  const previewImage = assetUrl(page?.seoImage || page?.hero?.image || content.home.hero.image);
+  const previewImage = assetUrl(page?.seoImage || page?.image || page?.hero?.image || content.home.hero.image);
   const setMeta = (selector, attr, value) => {
     const element = document.querySelector(selector);
     if (element) element.setAttribute(attr, value);
@@ -98,42 +132,15 @@ const renderMeta = () => {
 
   const structuredData = document.querySelector("[data-structured-data]");
   if (structuredData) {
-    structuredData.textContent = JSON.stringify([
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: content.brand.name,
-        url: siteUrl,
-        logo: assetUrl("logo"),
-        description: content.brand.description,
-        contactPoint: {
-          "@type": "ContactPoint",
-          contactType: "Customer Support",
-          email: "Qutara@jumpqutaris.com"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: title,
-        description: meta,
-        url: canonical,
-        isPartOf: {
-          "@type": "WebSite",
-          name: content.brand.name,
-          url: siteUrl
-        }
-      }
-    ]);
+    structuredData.textContent = JSON.stringify(buildStructuredData(pageKey));
   }
 };
 
 const renderHome = () => {
   const page = content.home;
-  const main = document.querySelector("[data-render-page]");
   const heroImageStyle = page.hero.imageStyle || "illustration";
 
-  main.innerHTML = `
+  return `
     <section class="hero-layout home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="section-label">${html(page.hero.label)}</p>
@@ -225,7 +232,7 @@ const renderRoleCard = (item) => `
   <article class="role-card${item.image ? " role-card--with-photo" : ""}" id="${item.id ? html(item.id) : ""}">
     ${
       item.image
-        ? `<img class="role-card__photo" src="${html(item.image)}" alt="${html(item.imageAlt || item.title)}" />`
+        ? `<img class="role-card__photo" src="${html(asset(item.image))}" alt="${html(item.imageAlt || item.title)}" loading="lazy" />`
         : icon(item.icon)
     }
     <h3>${html(item.title)}</h3>
@@ -234,13 +241,13 @@ const renderRoleCard = (item) => `
   </article>
 `;
 
-const renderSubpageHero = (page) => {
+const renderSubpageHero = (page, key) => {
   const imageStyle = page.hero.imageStyle || "illustration";
   return `
-    <section class="hero-layout subpage-hero" aria-labelledby="${html(pageKey)}-title">
+    <section class="hero-layout subpage-hero" aria-labelledby="${html(key)}-title">
       <div class="hero-copy">
         <p class="section-label">${html(page.hero.label)}</p>
-        <h1 id="${html(pageKey)}-title">${headline(page.hero.headline)}</h1>
+        <h1 id="${html(key)}-title">${headline(page.hero.headline)}</h1>
         <p class="hero-body">${html(page.hero.body)}</p>
         <div class="action-row">${page.hero.actions.map((action) => actionLink(action)).join("")}</div>
       </div>
@@ -405,12 +412,44 @@ const renderPolicySection = (section) => `
               <span>${String(index + 1).padStart(2, "0")}</span>
               <h3>${html(group.title)}</h3>
               ${group.body.map((paragraph) => `<p>${html(paragraph)}</p>`).join("")}
+              ${renderLinks(group.links)}
             </article>
           `
         )
         .join("")}
     </div>
   </section>
+`;
+
+const renderLinks = (links = []) => links.length ? `
+  <ul class="reference-links">
+    ${links.map((link) => `<li><a href="${html(link.href)}">${html(link.label)}</a></li>`).join("")}
+  </ul>` : "";
+
+const renderArticle = (page) => `
+  <article class="section reading-page">
+    <header class="reading-header">
+      <p class="section-label">${html(page.label)}</p>
+      <h1>${html(page.heading)}</h1>
+      ${page.published ? `<p class="reading-byline">By ${html(page.author)} <span aria-hidden="true">|</span> Published <time datetime="${html(page.published)}">${html(new Date(`${page.published}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }))}</time></p>` : ""}
+      <p class="reading-lead">${html(page.intro)}</p>
+      ${page.kind === "education" ? `<p class="reading-disclosure">AI-assisted educational guide. No independent expert review claimed. <a href="/editorial-policy">Editorial disclosure</a>.</p>` : ""}
+    </header>
+    ${page.image ? `<img class="reading-image" src="${html(asset(page.image))}" alt="${html(page.imageAlt)}" />` : ""}
+    <div class="reading-content">
+      ${page.groups.map((group, index) => `
+        <section id="${html(group.id || `section-${index + 1}`)}">
+          <h2>${html(group.title)}</h2>
+          ${group.body.map((paragraph) => `<p>${html(paragraph)}</p>`).join("")}
+          ${renderLinks(group.links)}
+        </section>`).join("")}
+    </div>
+    <nav class="reading-related" aria-label="Related resources">
+      <a href="/research">Research and education</a>
+      <a href="/product">Qutara overview</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+  </article>
 `;
 
 const sectionRenderers = {
@@ -424,19 +463,18 @@ const sectionRenderers = {
   policy: renderPolicySection
 };
 
-const renderSubpage = () => {
-  const page = content.pages[pageKey] || content.pages.trading;
-  const main = document.querySelector("[data-render-page]");
-  const heroMarkup = page.layout === "policy" ? "" : renderSubpageHero(page);
-  main.innerHTML = `
+const renderSubpage = (key) => {
+  const page = content.pages[key];
+  if (page.layout === "article") return renderArticle(page);
+  const heroMarkup = page.layout === "policy" ? "" : renderSubpageHero(page, key);
+  return `
     ${heroMarkup}
     ${page.sections.map((section) => sectionRenderers[section.type](section)).join("")}
   `;
 };
 
 const renderFooter = () => {
-  const footer = document.querySelector("[data-footer]");
-  footer.innerHTML = `
+  return `
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="wordmark wordmark--footer" href="/" aria-label="${html(content.brand.name)} home" data-wordmark-footer>
@@ -547,20 +585,21 @@ const scrollToInitialHash = () => {
   window.addEventListener("load", () => window.setTimeout(scrollToTarget, 100), { once: true });
 };
 
-window.addEventListener("hashchange", scrollToInitialHash);
+const renderPage = (key) => key === "home" ? renderHome() : renderSubpage(key);
 
-renderMeta();
-renderWordmark();
-renderHeader();
-if (pageKey === "home") {
-  renderHome();
+if (isBrowser) {
+  window.addEventListener("hashchange", scrollToInitialHash);
+  renderMeta();
+  // Generated pages already contain the same public content; retain it without layout churn.
+  if (!document.querySelector("[data-render-page]").hasAttribute("data-prerendered")) {
+    renderWordmark();
+    renderHeader();
+    document.querySelector("[data-render-page]").innerHTML = renderPage(pageKey);
+    document.querySelector("[data-footer]").innerHTML = renderFooter();
+  }
+  wireInteractions();
+  scrollToInitialHash();
+  if (window.lucide) window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
 } else {
-  renderSubpage();
-}
-renderFooter();
-wireInteractions();
-scrollToInitialHash();
-
-if (window.lucide) {
-  window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+  module.exports = { content, html, asset, assetUrl, absoluteUrl, routeForPage, getPage, renderPage, renderFooter, renderNavigation, buildStructuredData };
 }
